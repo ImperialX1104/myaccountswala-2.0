@@ -1,0 +1,1444 @@
+
+/* =========================================================
+   MYACCOUNTSWALA 2.0
+   MASTER DESIGN SYSTEM
+   Dark Navy / Cyan / Blue / Purple
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0d1729;
+    --bg2: #101c31;
+    --surface: #14223a;
+    --surface2: #182842;
+    --border: #263954;
+    --text: #f2f5ff;
+    --muted: #a6b4cc;
+    --cyan: #35d8f5;
+    --blue: #5578f4;
+    --purple: #795cff;
+    --green: #52dfb0;
+    --radius: 20px;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 95px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: #35d8f550;
+    color: white;
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(9,17,31,.90);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(127,158,202,.15);
+}
+
+.nav-shell,
+.footer-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 28px;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font: 800 19px Manrope, sans-serif;
+    letter-spacing: -.6px;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(135deg,#7a63ff,#457df8);
+    box-shadow: 0 8px 24px #4b6cdd55;
+    color: white;
+}
+
+.brand-accent {
+    color: var(--cyan);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    color: #bdc9dd;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    color: white;
+}
+
+.nav-cta {
+    background: #1c2c47;
+    border: 1px solid #314768;
+    border-radius: 12px;
+    padding: 10px 16px;
+    color: white;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    color: white;
+    border: 0;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn {
+    border: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    border-radius: 13px;
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s transform, .2s box-shadow, .2s background;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.primary {
+    background: linear-gradient(120deg,#5578f4,#7462ee);
+    box-shadow: 0 12px 26px #526fe533;
+}
+
+.primary:hover {
+    box-shadow: 0 14px 30px #526fe555;
+}
+
+.quiet {
+    border: 1px solid #30415f;
+    background: transparent;
+    color: #dce5f6;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 72% 20%,#203b68 0,transparent 42%),
+        linear-gradient(180deg,#0d1729,#101a2d);
+}
+
+.hero-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 88px 28px 60px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 45px;
+    min-height: 570px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    color: var(--cyan);
+    margin-bottom: 16px;
+}
+
+.pulse {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    margin-right: 9px;
+}
+
+.hero h1,
+.section h2 {
+    font: 800 clamp(38px,5vw,62px)/1.08 Manrope,sans-serif;
+    letter-spacing: -2.5px;
+    margin: 0 0 22px;
+}
+
+.hero h1 span,
+.section h2 span {
+    background: linear-gradient(100deg,var(--cyan),#8294ff 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-copy > p,
+.section-heading p,
+.contact-inner > div > p {
+    max-width: 540px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+.hero-meta {
+    display: flex;
+    gap: 25px;
+    color: #9bacbf;
+    font-size: 12px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.cyan {
+    background: var(--cyan);
+}
+
+.purple {
+    background: #9b83ff;
+}
+
+/* =========================================================
+   HERO VISUAL
+   ========================================================= */
+
+.hero-visual {
+    position: relative;
+    min-height: 410px;
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid #49638935;
+    border-radius: 50%;
+    width: 390px;
+    height: 390px;
+}
+
+.orbit-two {
+    width: 310px;
+    height: 310px;
+    border-color: #5c77b833;
+}
+
+.visual-panel {
+    position: relative;
+    width: min(100%,370px);
+    padding: 26px;
+    background: linear-gradient(145deg,#172944,#101c30);
+    border: 1px solid #334864;
+    border-radius: 24px;
+    box-shadow: 0 28px 90px #050a15aa;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.panel-title {
+    font-weight: 700;
+}
+
+.panel-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.visual-row {
+    display: flex;
+    justify-content: space-between;
+    color: #aab9d0;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.visual-row strong {
+    color: white;
+}
+
+.bar {
+    height: 7px;
+    background: #263a56;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg,#48d5ef,#7b78ff);
+    border-radius: 10px;
+}
+
+.bar.muted span {
+    background: linear-gradient(90deg,#7d83ff,#9a6aff);
+}
+
+.visual-result {
+    border-top: 1px solid #2d405a;
+    margin-top: 24px;
+    padding-top: 20px;
+}
+
+.visual-result small,
+.mini-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #95a8c5;
+}
+
+.visual-result > strong {
+    display: block;
+    font: 800 28px Manrope,sans-serif;
+    margin: 5px 0 12px;
+}
+
+.chart {
+    height: 62px;
+    display: flex;
+    gap: 8px;
+    align-items: end;
+}
+
+.chart i {
+    flex: 1;
+    background: linear-gradient(180deg,#4bd8f0,#6877f7);
+    border-radius: 6px 6px 2px 2px;
+    opacity: .8;
+}
+
+.floating-card {
+    position: absolute;
+    background: #182a44;
+    border: 1px solid #3a506d;
+    border-radius: 15px;
+    padding: 16px;
+    box-shadow: 0 18px 50px #060d1b99;
+}
+
+.fc-top {
+    right: -8px;
+    top: 42px;
+}
+
+.fc-top strong {
+    display: block;
+    font: 800 24px Manrope,sans-serif;
+    color: var(--green);
+}
+
+.positive {
+    font-size: 11px;
+    color: var(--green);
+}
+
+.fc-bottom {
+    left: -12px;
+    bottom: 35px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.fc-bottom strong,
+.fc-bottom small {
+    display: block;
+}
+
+.fc-bottom small {
+    color: #9aadc8;
+    font-size: 11px;
+}
+
+.icon-bubble {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #263c60;
+    color: var(--cyan);
+}
+
+.hero-bottom {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 28px;
+    border-top: 1px solid #27364d;
+    display: flex;
+    justify-content: space-between;
+    color: #7085a5;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   GENERAL SECTIONS
+   ========================================================= */
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 28px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 40px;
+}
+
+.section-heading h2,
+.contact-inner h2 {
+    font-size: 42px;
+    margin-bottom: 14px;
+}
+
+.section-heading p {
+    margin: 0;
+    font-size: 15px;
+}
+
+.tool-count {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 14px 20px;
+    border-radius: 15px;
+}
+
+.tool-count strong {
+    font: 800 30px Manrope,sans-serif;
+    color: var(--cyan);
+}
+
+.tool-count span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+/* =========================================================
+   KNOWLEDGE CARDS
+   ========================================================= */
+
+.page-links {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+}
+
+.page-link-card {
+    display: block;
+    background: #14223a;
+    border: 1px solid #2b405d;
+    border-radius: 16px;
+    padding: 22px;
+    transition: .2s ease;
+}
+
+.page-link-card:hover {
+    border-color: #5476a5;
+    transform: translateY(-3px);
+    background: #182b47;
+}
+
+.page-link-card strong {
+    display: block;
+    margin-bottom: 6px;
+    font-family: Manrope,sans-serif;
+}
+
+.page-link-card span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.link-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+    border-radius: 11px;
+    background: #203957;
+    color: var(--cyan);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+/* =========================================================
+   FINANCIAL COMMAND CENTRE
+   ========================================================= */
+
+.tools-section {
+    position: relative;
+}
+
+.tools-heading {
+    margin-bottom: 36px;
+}
+
+.financial-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.financial-card {
+    min-width: 0;
+    padding: 28px;
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse at 100% 0%,#28416a30,transparent 45%),
+        linear-gradient(145deg,#172842,#111d31 75%);
+    border: 1px solid #304664;
+    box-shadow: 0 18px 55px #050b1730;
+    transition: border-color .25s,box-shadow .25s,transform .25s;
+}
+
+.financial-card:hover {
+    border-color: #5377a5;
+    box-shadow: 0 22px 65px #050b1750;
+    transform: translateY(-4px);
+}
+
+.financial-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.financial-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.financial-heading h3 {
+    margin: 3px 0 0;
+    font: 800 21px Manrope,sans-serif;
+    letter-spacing: -.6px;
+}
+
+.financial-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 15px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.gst-icon {
+    color: #4cdef5;
+    background: #35d8f51a;
+    border: 1px solid #35d8f545;
+}
+
+.profit-icon {
+    color: #a996ff;
+    background: #795cff1c;
+    border: 1px solid #927aff45;
+}
+
+.financial-status {
+    padding: 6px 9px;
+    border: 1px solid #3a526e;
+    background: #20334c;
+    color: #a8bfdc;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .9px;
+    white-space: nowrap;
+}
+
+.financial-description {
+    color: #aabbd3;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 44px;
+    margin: 0 0 20px;
+}
+
+.financial-divider {
+    height: 1px;
+    background: linear-gradient(90deg,#38506d,transparent);
+    margin-bottom: 23px;
+}
+
+/* =========================================================
+   CALCULATOR INPUTS
+   ========================================================= */
+
+.calculator {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.financial-calculator {
+    gap: 17px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+
+.financial-calculator label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #c9d7e9;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 0;
+}
+
+.financial-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 13px;
+    background: #0b1729;
+    border: 1px solid #304563;
+    border-radius: 12px;
+    transition: border-color .2s,box-shadow .2s;
+}
+
+.financial-input:focus-within {
+    border-color: #688bfa;
+    box-shadow: 0 0 0 3px #5578f422;
+}
+
+.financial-input > span {
+    flex-shrink: 0;
+    color: #8199ba;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.financial-input input {
+    width: 100%;
+    min-width: 0;
+    height: 47px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    box-shadow: none !important;
+    background: transparent;
+    color: #f3f7ff;
+    font: 700 15px Inter,Arial,sans-serif;
+}
+
+.financial-input input:focus {
+    border: 0;
+}
+
+.financial-input input::-webkit-inner-spin-button,
+.financial-input input::-webkit-outer-spin-button {
+    opacity: .6;
+}
+
+.financial-calculator select {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 14px;
+    background: #0b1729;
+    border: 1px solid #304563;
+    color: #f2f6ff;
+    border-radius: 11px;
+    font: 500 14px Inter,Arial,sans-serif;
+    outline: none;
+    cursor: pointer;
+}
+
+.financial-calculator select:focus {
+    border-color: #688bfa;
+    box-shadow: 0 0 0 3px #5578f422;
+}
+
+.financial-calculator .mode-label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* =========================================================
+   CALCULATE BUTTONS
+   ========================================================= */
+
+.financial-button {
+    width: 100%;
+    min-height: 49px;
+    margin: 2px 0 0;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.financial-button span {
+    font-size: 20px;
+    line-height: 1;
+    transition: transform .2s;
+}
+
+.financial-button:hover span {
+    transform: translateX(4px);
+}
+
+/* =========================================================
+   RESULTS
+   ========================================================= */
+
+.financial-result {
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    border-radius: 17px;
+    border: 1px solid #36516f;
+    background: linear-gradient(135deg,#142d43,#172641);
+    margin-top: 5px;
+}
+
+.gst-result {
+    box-shadow: inset 3px 0 0 #35d8f5;
+}
+
+.profit-result {
+    box-shadow: inset 3px 0 0 #9075ff;
+}
+
+.result-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.result-heading > span:first-child {
+    color: #9db1cb;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.result-indicator {
+    color: #64dff4;
+    background: #35d8f51a;
+    border: 1px solid #35d8f538;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.profit-result .result-indicator {
+    color: #b5a4ff;
+    background: #795cff1c;
+    border-color: #927aff40;
+}
+
+.financial-total {
+    margin-bottom: 19px;
+}
+
+.financial-total small {
+    display: block;
+    color: #a6bad3;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.financial-total strong {
+    display: block;
+    margin-top: 4px;
+    color: #55e0b3;
+    font: 800 clamp(25px,3vw,33px) Manrope,sans-serif;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.profit-result .financial-total strong {
+    color: #a9a0ff;
+}
+
+.financial-breakdown {
+    padding-top: 14px;
+    border-top: 1px solid #ffffff16;
+}
+
+.financial-breakdown > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.financial-breakdown span {
+    color: #a9bad1;
+    font-size: 12px;
+}
+
+.financial-breakdown strong {
+    color: #f0f5ff;
+    font: 700 15px Inter,Arial,sans-serif;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.gst-result .financial-breakdown strong {
+    color: #55dff3;
+}
+
+.profit-result .financial-breakdown strong {
+    color: #b5a4ff;
+}
+
+.result-footnote {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: #91a9c4;
+    font-size: 10px;
+}
+
+.result-check {
+    display: grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    color: #58e3b5;
+    background: #52dfb01a;
+    font-size: 10px;
+}
+
+.financial-disclaimer {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 24px;
+    padding: 15px 18px;
+    border: 1px solid #304563;
+    border-radius: 12px;
+    background: #14233a;
+    color: #9eafc8;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.financial-disclaimer > span {
+    color: #54d8f2;
+    font-size: 15px;
+}
+
+/* =========================================================
+   CONTACT SECTION
+   ========================================================= */
+
+.contact-section {
+    padding-top: 20px;
+}
+
+.lead-panel {
+    background: linear-gradient(140deg,#172a46,#13223a);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 35px;
+}
+
+.contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.contact-inner h2 {
+    font: 700 42px Manrope,sans-serif;
+}
+
+.lead-form {
+    display: grid;
+    gap: 13px;
+}
+
+.lead-form label {
+    display: grid;
+    gap: 6px;
+    font-size: 12px;
+    color: #c3d1e5;
+}
+
+.lead-form input,
+.lead-form select,
+.lead-form textarea {
+    width: 100%;
+    background: #0c1729;
+    border: 1px solid #304563;
+    color: white;
+    border-radius: 10px;
+    padding: 12px;
+    font: 14px Inter,Arial,sans-serif;
+    outline: none;
+}
+
+.lead-form input:focus,
+.lead-form select:focus,
+.lead-form textarea:focus {
+    border-color: #6b87f6;
+    box-shadow: 0 0 0 3px #617cf41f;
+}
+
+.lead-form textarea {
+    resize: vertical;
+}
+
+.lead-form .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.lead-form .consent input {
+    width: auto;
+    margin-top: 3px;
+    accent-color: var(--blue);
+}
+
+.lead-status {
+    min-height: 20px;
+    color: var(--green);
+    font-size: 13px;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    border-top: 1px solid #263750;
+    background: #0a1424;
+}
+
+.footer-inner {
+    min-height: 90px;
+    gap: 20px;
+    color: #8395af;
+    font-size: 12px;
+}
+
+.backtop {
+    color: #b9c8df;
+}
+
+/* =========================================================
+   MULTI-PAGE TAX KNOWLEDGE LAYER
+   ========================================================= */
+
+.page-hero {
+    max-width: 1200px;
+    margin: auto;
+    padding: 70px 28px 40px;
+}
+
+.page-hero h1 {
+    font: 800 clamp(35px,4.6vw,55px)/1.1 Manrope,sans-serif;
+    letter-spacing: -2px;
+    margin: 8px 0 16px;
+}
+
+.page-hero p {
+    color: var(--muted);
+    max-width: 760px;
+}
+
+.breadcrumbs {
+    color: #8ea4c4;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 24px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 28px 80px;
+}
+
+.toc,
+.article-card,
+.faq-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.toc {
+    height: max-content;
+    position: sticky;
+    top: 95px;
+}
+
+.toc a {
+    display: block;
+    color: #b9c8df;
+    padding: 8px 0;
+    font-size: 13px;
+}
+
+.toc a:hover {
+    color: var(--cyan);
+}
+
+.article-content {
+    display: grid;
+    gap: 20px;
+}
+
+.article-card h2 {
+    font: 700 25px Manrope,sans-serif;
+    margin: 0 0 12px;
+}
+
+.article-card h3 {
+    font: 700 18px Manrope,sans-serif;
+    margin: 20px 0 10px;
+}
+
+.article-card p,
+.article-card li {
+    color: #b4c2d8;
+    font-size: 14px;
+}
+
+.article-card ul {
+    padding-left: 20px;
+}
+
+.article-card table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.article-card td,
+.article-card th {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    color: #c5d3e8;
+}
+
+.article-card th {
+    color: #eaf2ff;
+}
+
+.tax-note {
+    border-left: 3px solid var(--cyan);
+    padding: 13px 15px;
+    background: #172b43;
+    color: #b9cce4;
+    border-radius: 0 10px 10px 0;
+    font-size: 13px;
+}
+
+.lead-panel h2 {
+    font: 700 25px Manrope,sans-serif;
+}
+
+.subnav {
+    border-bottom: 1px solid var(--border);
+    background: #101b2d;
+}
+
+.subnav-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 12px 28px;
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+}
+
+.subnav a {
+    white-space: nowrap;
+    font-size: 12px;
+    color: #b7c7de;
+}
+
+.subnav a:hover {
+    color: var(--cyan);
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media(max-width:850px) {
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        padding-top: 65px;
+    }
+
+    .hero-visual {
+        min-height: 380px;
+    }
+
+    .financial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .financial-card {
+        padding: 26px;
+    }
+
+    .financial-description {
+        min-height: 0;
+    }
+
+    .section-heading {
+        align-items: start;
+        gap: 20px;
+    }
+
+    .contact-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-bottom {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media(max-width:600px) {
+
+    .nav-shell,
+    .footer-inner {
+        padding: 0 18px;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #0c1729;
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero-inner,
+    .section {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .hero-inner {
+        padding-top: 48px;
+        gap: 25px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+        letter-spacing: -1.8px;
+    }
+
+    .hero-copy > p {
+        font-size: 15px;
+    }
+
+    .hero-meta {
+        gap: 13px;
+        flex-wrap: wrap;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+    }
+
+    .hero-visual {
+        min-height: 350px;
+    }
+
+    .visual-panel {
+        width: calc(100% - 40px);
+        padding: 20px;
+    }
+
+    .orbit {
+        width: 320px;
+        height: 320px;
+    }
+
+    .orbit-two {
+        width: 260px;
+        height: 260px;
+    }
+
+    .fc-top {
+        right: 0;
+        top: 16px;
+    }
+
+    .fc-bottom {
+        left: 0;
+        bottom: 12px;
+    }
+
+    .hero-bottom {
+        padding: 15px 18px;
+        font-size: 9px;
+    }
+
+    .section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .tool-count {
+        margin-top: 20px;
+        width: max-content;
+    }
+
+    .section-heading h2,
+    .contact-inner h2,
+    .about-card h2 {
+        font-size: 34px;
+    }
+
+    .page-links {
+        grid-template-columns: 1fr;
+    }
+
+    .financial-card {
+        padding: 19px;
+        border-radius: 19px;
+    }
+
+    .financial-card-header {
+        align-items: flex-start;
+    }
+
+    .financial-heading {
+        gap: 10px;
+    }
+
+    .financial-heading h3 {
+        font-size: 18px;
+    }
+
+    .financial-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+    }
+
+    .financial-status {
+        font-size: 8px;
+        padding: 5px 6px;
+    }
+
+    .financial-calculator .input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .financial-total strong {
+        font-size: 29px;
+    }
+
+    .financial-result {
+        padding: 17px;
+    }
+
+    .financial-disclaimer {
+        padding: 12px;
+    }
+
+    .contact-inner {
+        gap: 25px;
+    }
+
+    .lead-panel {
+        padding: 20px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+        padding: 0 18px 60px;
+    }
+
+    .toc {
+        position: static;
+    }
+
+    .page-hero {
+        padding: 50px 18px 30px;
+    }
+
+    .article-card {
+        padding: 20px;
+    }
+
+    .subnav-inner {
+        padding: 12px 18px;
+    }
+
+    .footer-inner {
+        flex-wrap: wrap;
+        padding: 20px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer-inner > span {
+        width: 100%;
+    }
+
+    .financial-button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+
+    .financial-card:hover,
+    .page-link-card:hover {
+        transform: none;
+    }
+}
