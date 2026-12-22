@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { calculateTravelMetric as calc } from "../travel-calculations.mjs";
+test("package costing includes fixed and per-person costs",()=>assert.equal(calc("cost",[50000,12000,10]).value,170000));
+test("markup is calculated on cost, not confused with margin",()=>{const r=calc("markup",[1000,20,2]);assert.equal(r.value,2400);assert.match(r.detail,/16\.67%/);});
+test("commission is calculated on eligible base",()=>assert.equal(calc("commission",[50000,5,2]).value,5000));
+test("break-even rounds up to whole paying travellers",()=>assert.equal(calc("break",[50000,25000,18000]).value,8));
+test("break-even rejects non-positive contribution",()=>assert.throws(()=>calc("break",[50000,18000,18000])));
+test("refund cannot become negative",()=>assert.equal(calc("refund",[10000,20,9000]).value,0));
+test("FX difference reflects settlement rate movement",()=>{const r=calc("fx",[100,83,85]);assert.equal(r.value,200);assert.match(r.detail,/additional INR cost/);});
+test("commission transaction count must be a whole number",()=>assert.throws(()=>calc("commission",[1000,5,1.5])));
+test("supplier balance subtracts payments and credit notes",()=>assert.equal(calc("reconcile",[85000,50000,5000]).value,30000));
+test("daily expense multiplies daily cost by whole tour days",()=>assert.equal(calc("daily",[8000,1200,5]).value,46000));
+test("rejects negative and invalid quantity inputs",()=>{assert.throws(()=>calc("cost",[-1,10,2]));assert.throws(()=>calc("cost",[1,10,0]));});

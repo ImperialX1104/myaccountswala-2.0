@@ -1,27 +1,23 @@
-# MyAccountsWala multi-page tax knowledge site
+# MyAccountsWala 3.0 setup
+
+This is a static Indian accounting knowledge and professional consultancy website, with travel business accounting as its specialist subject. It is not accounting software or a calculator-led application.
+
+## Local preview
+
+1. Extract the project.
+2. Open `index.html`, or serve the directory using a local static HTTP server.
+3. Run `node --test tests/*.test.mjs` to execute the retained legacy calculation-module tests.
 
 ## Pages
-- index.html: home, lead form, calculators
-- gst.html: GST reference guide
-- income-tax.html: income tax guide and dated AY 2026-27 slab reference
-- tds.html: TDS/TCS and 2026 transition
-- business-tax.html: business recordkeeping and compliance
-- calendar.html: compliance planning
-- style.css / site.js: shared design and behavior
 
-## Connect Supabase leads
-1. Create/choose your Supabase project.
-2. Run `supabase-leads.sql` in the Supabase SQL editor.
-3. Open `supabase-config.js` and replace `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY` with your project's public URL and anon/publishable key.
-4. Never put a service role key in frontend files.
-5. Deploy this folder to GitHub Pages. Static site hosting is compatible with the Supabase client, subject to internet/CDN availability.
-6. Test an enquiry, verify it appears in the table, and verify anonymous users cannot SELECT leads.
+See [`README.md`](README.md) for the complete page map, knowledge architecture, design tokens and maintenance guidance.
 
-## Security caveat
-RLS and insert-only policy reduce exposure but public forms can still be abused by bots. For production, consider a server-side/Edge Function endpoint with rate limiting, captcha or challenge, spam filtering, stricter validation and privacy/retention controls. Do not expose personal lead data in a public dashboard. Review policies and permissions in Supabase.
+## Enquiry integration
 
-## Contact email
-No email is hard-coded as a destination in this version. Form submissions are stored in Supabase once configured.
+The homepage enquiry form requires a configured Supabase project, the SQL in `supabase-leads.sql`, the browser publishable/anon key, server-only Edge Function secrets and a verified Resend sender. Follow the steps in [`README.md`](README.md) and [`DEPLOYMENT-GUIDE.md`](DEPLOYMENT-GUIDE.md).
 
-## Tax content scope
-Educational overview, not exhaustive statutory coverage. Tax rules and deadlines change. The AY 2026-27 slab reference and new Act transition information are dated and should be verified against official notifications/portals before reliance. Content needs professional editorial/legal review before commercial use.
+The enquiry flow has not been live-tested in this source update. Do not represent it as operational until a controlled test confirms database persistence and delivery to both configured recipient inboxes.
+
+## Production
+
+See [`COMPLETION-REPORT.md`](COMPLETION-REPORT.md) for verified checks and outstanding work. See [`SECURITY.md`](SECURITY.md) for security and privacy considerations. No deployment or DNS changes are included.

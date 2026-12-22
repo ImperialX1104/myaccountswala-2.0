@@ -1,1 +1,86 @@
-const fmtINR=x=>'₹'+Number(x||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});const el=id=>document.getElementById(id);document.querySelectorAll('.menu-toggle').forEach(b=>b.addEventListener('click',()=>{const nav=document.querySelector('.nav'),o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o)}));document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.nav')?.classList.remove('open')));document.querySelectorAll('[data-lead-form]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const status=f.querySelector('.lead-status'),data=Object.fromEntries(new FormData(f).entries());if(!f.querySelector('[name=consent]').checked){status.textContent='Please confirm contact consent.';return;}status.textContent='Submitting…';try{if(!window.supabaseClient){status.textContent='Lead database is not configured yet. Please configure Supabase in site.js.';return;}const {error}=await window.supabaseClient.from('website_leads').insert([{name:data.name,email:data.email,phone:data.phone||null,business_type:data.business_type||null,topic:data.topic,message:data.message,consent:true,source_page:location.pathname}]);if(error)throw error;status.textContent='Thank you. Your enquiry has been received.';f.reset()}catch(err){status.textContent='Submission failed. Please try again later.';console.error(err)}}));if(el('gstCalc'))el('gstCalc').onclick=()=>{let a=Number(el('gstAmt').value),r=Number(el('gstRate').value)/100;if(a<0||r<0||r>1)return alert('Enter a valid amount and rate.');let base,tax,total;if(el('gstMode').value==='add'){base=a;tax=a*r;total=base+tax}else{total=a;base=a/(1+r);tax=total-base}el('gstOut').textContent=fmtINR(tax);el('gstTot').textContent=fmtINR(total)};if(el('pCalc'))el('pCalc').onclick=()=>{let t=Number(el('pTrav').value),s=Number(el('pPrice').value),c=Number(el('pCost').value),rev=t*s;if(t<=0||s<0||c<0)return alert('Check your inputs.');let p=rev-c;el('pOut').textContent=fmtINR(p);el('pMargin').textContent=(rev?p/rev*100:0).toFixed(2)+'%'};if(el('gstCalc'))el('gstCalc').click();if(el('pCalc'))el('pCalc').click();
+"use strict";
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+// Mark the current page in the shared navigation on every page.
+const currentPage = location.pathname.split("/").pop() || "index.html";
+$$ (".nav a").forEach(link => {
+  const target = (link.getAttribute("href") || "").split("#")[0];
+  if (target && target === currentPage) link.setAttribute("aria-current", "page");
+});
+
+// Accessible responsive navigation: button state, Escape, outside click and resize.
+const nav = $(".nav");
+const menuButton = $(".menu-toggle");
+const closeNavigation = ({ returnFocus = false } = {}) => {
+  if (!nav || !menuButton) return;
+  nav.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Open navigation");
+  $ (".menu-toggle-icon", menuButton) && ($ (".menu-toggle-icon", menuButton).textContent = "☰");
+  if (returnFocus) menuButton.focus();
+};
+
+if (nav && menuButton) {
+  menuButton.addEventListener("click", () => {
+    const expanded = menuButton.getAttribute("aria-expanded") !== "true";
+    nav.classList.toggle("open", expanded);
+    menuButton.setAttribute("aria-expanded", String(expanded));
+    menuButton.setAttribute("aria-label", expanded ? "Close navigation" : "Open navigation");
+    const icon = $(".menu-toggle-icon", menuButton);
+    if (icon) icon.textContent = expanded ? "×" : "☰";
+  });
+
+  nav.addEventListener("click", event => {
+    if (event.target.closest("a")) closeNavigation();
+  });
+
+  document.addEventListener("click", event => {
+    if (nav.classList.contains("open") && !event.target.closest(".nav-shell")) closeNavigation();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      const wasOpen = nav.classList.contains("open");
+      closeNavigation({ returnFocus: wasOpen });
+      $$(".nav-dropdown[open]").forEach(dropdown => dropdown.removeAttribute("open"));
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.matchMedia("(min-width: 1101px)").matches) closeNavigation();
+  });
+}
+
+// Secure enquiry form submission. Existing Supabase flow and safeguards retained.
+$$ ("[data-lead-form]").forEach(form => form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const status = $(".lead-status", form);
+  const submit = $("button[type=submit]", form);
+  const data = Object.fromEntries(new FormData(form).entries());
+  if (!form.reportValidity()) return;
+  if (!$("[name=consent]", form)?.checked) { if (status) status.textContent = "Please confirm contact consent."; return; }
+  if (data.website) return; // honeypot field
+  if (submit) submit.disabled = true;
+  if (status) status.textContent = "Submitting your enquiry securely…";
+  try {
+    const client = await (window.supabaseReady || Promise.resolve(null));
+    if (!client) throw new Error("Enquiry service is not configured. Please use the contact email listed on this website.");
+    const submissionId = form.dataset.submissionId || (form.dataset.submissionId = crypto.randomUUID());
+    const { data: result, error } = await client.functions.invoke("submit-enquiry", {
+      headers: { "Idempotency-Key": submissionId },
+      body: { full_name: data.full_name, email: data.email, mobile: data.mobile,
+        business_name: data.business_name, business_type: data.business_type,
+        category: data.category, subject: data.subject, message: data.message, consent: true }
+    });
+    if (error) throw error;
+    if (!result || result.ok !== true) throw new Error(result?.message || "The enquiry could not be completed.");
+    if (status) status.textContent = `Enquiry received. Reference: ${result.reference}.`;
+    form.reset();
+    form.dataset.submissionId = crypto.randomUUID();
+  } catch (error) {
+    if (status) status.textContent = error?.message?.includes("not configured") ? error.message : "We could not confirm that your enquiry was saved. Please try again later or contact us directly.";
+    console.error("Enquiry submission error", error);
+  } finally { if (submit) submit.disabled = false; }
+}));

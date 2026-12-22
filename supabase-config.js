@@ -1,35 +1,19 @@
-@'
-const SUPABASE_URL = 'https://qjnyivwqihpvirnobqth.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_bLYbKh-Pn7lgP1dRqPuMQ_XNLPJsek';
-
-window.supabaseReady = new Promise((resolve, reject) => {
-    if (window.supabaseClient) {
-        resolve(window.supabaseClient);
-        return;
-    }
-
-    const initialize = () => {
-        if (!window.supabase) {
-            reject(new Error('Supabase SDK unavailable'));
-            return;
-        }
-
-        window.supabaseClient = window.supabase.createClient(
-            SUPABASE_URL,
-            SUPABASE_ANON_KEY
-        );
-        resolve(window.supabaseClient);
+/* Public browser configuration only. Replace placeholders before enabling lead submission. */
+(() => {
+  const SUPABASE_URL = "https://quwtjdjttgnitbvdjnas.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable__VxMdZeYILHEvR1G2r1qKw_yJ6o68UU";
+  const configured = /^https:\/\//.test(SUPABASE_URL) && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+  if (!configured) { window.supabaseReady = Promise.resolve(null); return; }
+  window.supabaseReady = new Promise((resolve, reject) => {
+    const init = () => {
+      if (!window.supabase) return reject(new Error("Supabase SDK unavailable"));
+      window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      resolve(window.supabaseClient);
     };
-
-    if (window.supabase) {
-        initialize();
-        return;
-    }
-
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-    script.onload = initialize;
-    script.onerror = () => reject(new Error('Supabase SDK failed to load'));
+    if (window.supabase) return init();
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+    script.onload = init; script.onerror = () => reject(new Error("Supabase SDK failed to load"));
     document.head.appendChild(script);
-});
-'@ | Set-Content -Path .\supabase-config.js -Encoding UTF8
+  });
+})();
