@@ -60,3 +60,34 @@
 
 \- Output: `tests 11 | suites 0 | pass 11 | fail 0 | cancelled 0 | skipped 0 | todo 0 | duration\_ms 144.089`
 
+
+
+## 6. Static Source Audit — 2026-12-25
+
+Branch inspected: `final-website`. Inspection used GitHub file contents; no production files were modified.
+
+- Requested HTML files found: 12/12.
+- Each inspected page: title present, description present, canonical URL present, exactly one H1.
+- Internal relative links and fragment targets: 0 broken references across the 12-page set.
+- Duplicate HTML IDs: 0 detected across individual pages.
+- Sitemap: 12 URLs; includes all 12 requested pages.
+- robots.txt: `Allow: /` and sitemap declaration present.
+- Images: 0 `<img>` tags in these 12 HTML pages.
+- Forms: one homepage lead form; 10 label elements.
+- Browser runtime, network requests, CSS rendering, external-link destinations, and actual HTTP status of every referenced asset were not tested.
+
+## 7. Live Edge Function Evidence — Handoff Record
+
+The following results are recorded from the project-owner handoff supplied for this audit; they were **not independently re-run in this session**:
+
+| Request condition | Reported result |
+|---|---:|
+| Missing `apikey` with `verify_jwt = true` | 401 |
+| Disallowed origin `https://evil.example` | 403 |
+| Allowed origin `https://myaccountswala.com` with empty JSON body | 400 |
+| RLS on `public.website_leads` | `rowsecurity = true` |
+| RLS on `public.website_lead_rate_limits` | `rowsecurity = true` |
+
+## 8. Outstanding Runtime Evidence
+
+No Playwright, Lighthouse, WAVE, or WCAG 2.2 AA runtime result was generated in this session. No performance score, Core Web Vitals value, browser console result, or real form/email delivery result should be inferred from the static source checks above.
