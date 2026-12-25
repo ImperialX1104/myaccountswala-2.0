@@ -36,3 +36,12 @@ create table if not exists public.website_lead_rate_limits (
 alter table public.website_lead_rate_limits enable row level security;
 revoke all on public.website_lead_rate_limits from anon, authenticated;
 create index if not exists website_lead_rate_limits_ip_created_idx on public.website_lead_rate_limits(ip_hash, created_at desc);
+
+create or replace function public.cleanup_old_rate_limits()
+returns void
+language sql
+security definer
+set search_path = public
+as $$ delete from public.website_lead_rate_limits where created_at < now() - interval '2 hours'; $$;
+
+revoke all on function public.cleanup_old_rate_limits() from public, anon, authenticated;

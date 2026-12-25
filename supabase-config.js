@@ -12,7 +12,8 @@
     };
     if (window.supabase) return init();
     const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+    script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1";
+    script.crossOrigin = "anonymous";
     script.onload = init; script.onerror = () => reject(new Error("Supabase SDK failed to load"));
     document.head.appendChild(script);
   });
